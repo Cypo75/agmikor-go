@@ -4,45 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>You found the link.</title>
+<title>You found the link. - Gary, museum guard</title>
+<meta name="theme-color" content="#e9e8e5">
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-    background: #f9aa33; color: #14181b;
-    font: 500 1.125rem/1.45 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+    background: #b9b6ae; color: #14181b;
+    font: 500 1.0625rem/1.45 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
   }
-  .tape { height: 28px; flex: none; background: repeating-linear-gradient(-45deg, #14181b 0 22px, #f9aa33 22px 44px); }
-  main { flex: 1; width: 100%; max-width: 34rem; margin: 0 auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center; }
-  h1 { margin: 0 0 .75rem; font-size: clamp(2.75rem, 14vw, 4.5rem); line-height: .98; font-weight: 900; letter-spacing: -.03em; text-wrap: balance; }
-  p { margin: 0; }
-  button, .get { font: inherit; font-weight: 700; border-radius: 12px; min-height: 56px; padding: .85rem 1.25rem; cursor: pointer; }
-  button { margin: 1.75rem 0 0; align-self: flex-start; background: none; color: inherit; border: 3px solid #14181b; }
+  /* the gallery from the films: the headline hangs where the code was, Gary stands below it */
+  .wall { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem 1.25rem 0; overflow: hidden;
+    background: radial-gradient(ellipse 34rem 30rem at 50% 30%, #fbfbfa, #e9e8e5 70%, #dddbd6); border-bottom: 3px solid #8f8c84; }
+  .art { width: 100%; max-width: 26rem; margin: auto auto 0; border: 26px solid transparent; border-image: url(/frame.webp) 95 fill / 49px;
+    padding: 1.1rem 1rem 1.6rem; text-align: center; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .25)); }
+  h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 10.5vw, 3rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  .art p { text-wrap: balance; }
+  .guard { width: 100%; max-width: 26rem; margin: -14px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; position: relative; }
+  .label { flex: 1; align-self: center; max-width: 9rem; padding: .6rem .7rem; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / .25); font-size: .875rem; line-height: 1.35; }
+  .label strong { display: block; font-size: 1.0625rem; }
+  .guard img { flex: none; width: 60%; height: auto; display: block; filter: drop-shadow(4px 8px 12px rgb(0 0 0 / .22)); }
+  .floor { background: linear-gradient(#a9a69e, #c3c0b8); padding: 0 1.25rem 1.75rem; }
+  .floor > * { width: 100%; max-width: 26rem; margin-inline: auto; }
+  button, .get { font: inherit; font-weight: 700; border-radius: 10px; min-height: 56px; padding: .85rem 1.25rem; cursor: pointer; }
+  button { display: block; position: relative; margin-top: -28px; background: #fff; color: inherit; border: 3px solid #14181b; }
   button:active { transform: translateY(2px); }
-  .app { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid #14181b; }
-  .app p + p { margin-top: .5rem; }
-  .get { display: flex; align-items: center; justify-content: center; margin-top: 1.25rem; background: #14181b; color: #fff; text-decoration: none; }
+  .app { padding-top: 1.25rem; }
+  .app p + p { margin-top: .25rem; }
+  .get { display: flex; align-items: center; justify-content: center; margin-top: 1rem; background: #14213d; color: #fff; text-decoration: none; }
   :focus-visible { outline: 4px solid #1976d2; outline-offset: 3px; }
   .ios .android, .iphone { display: none; }
   .ios .iphone { display: block; }
 </style>
 </head>
 <body>
-<div class="tape"></div>
-<main>
-  <h1>You found the link.</h1>
-  <p>Nobody told you not to click this one.</p>
+<main class="wall">
+  <div class="art">
+    <h1>You found the link.</h1>
+    <p>Gary only said not to screenshot. Well played.</p>
+  </div>
+  <div class="guard">
+    <p class="label"><strong>Gary</strong>Museum guard. It isn't going well.</p>
+    <img src="/gary.webp" width="500" height="578" alt="Gary, a museum guard with a grey moustache, staring at you without any expression">
+  </div>
+</main>
+<div class="floor">
   <button type="button" id="no" aria-live="polite">Don't press this</button>
   <section class="app">
     <div class="android">
       <p><strong>Got a code in a screenshot?</strong></p>
-      <p>Tap Share, pick QR Code &amp; Barcode Scanner, done. The app is free.</p>
+      <p>Tap Share, pick QR Code &amp; Barcode Scanner, done. The app is free. Gary doesn't need to know.</p>
       <a class="get" href="https://play.google.com/store/apps/details?id=com.agmikor.codescanner&amp;referrer=utm_source%3Dinstagram%26utm_campaign%3Dbio">Open in Google Play</a>
     </div>
-    <p class="iphone">Our QR scanner is an Android app, so on an iPhone there's nothing to install. You broke the rule for free.</p>
+    <p class="iphone">Our QR scanner is an Android app, so on an iPhone there's nothing to install. You broke Gary's rule for free.</p>
   </section>
-</main>
-<div class="tape"></div>
+</div>
 <script>
   // iPads report themselves as Macs, but Macs have no touch screen
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))

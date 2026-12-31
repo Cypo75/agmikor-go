@@ -24,7 +24,7 @@ DONT_PRESS = ["Don't press this", "Seriously?", "That's twice.", "It's a button.
 # path: (utm_source, utm_campaign, headline, line under it, button)
 PAGES = {
     # the series about Gary, the museum guard: episodes 1-5
-    "2": ("video_code", "pilot2", "You did it anyway.", "We said don't screenshot it. One rule. One.", DONT_PRESS),
+    "2": ("video_code", "pilot2", "You did it anyway.", "Gary said don't screenshot it. One rule. One.", DONT_PRESS),
     "3": ("video_code", "gary2", "Again?", "He bought a curtain. With his own money.",
           ["I'm sorry", "No, you're not.", "You said that last time.", "Gary kept the receipt.",
            "The curtain was $40.", "Just go."]),
@@ -38,9 +38,9 @@ PAGES = {
           ["Tell Kevin it's okay", "It's not.", "Kevin is sitting down now.", "Kevin asked about the pension.",
            "Gary brought him popcorn.", "Kevin is one of us now."]),
     # links in the profiles
-    "t": ("tiktok", "bio", "You found the link.", "Nobody told you not to click this one.", DONT_PRESS),
-    "y": ("youtube", "bio", "You found the link.", "Nobody told you not to click this one.", DONT_PRESS),
-    "i": ("instagram", "bio", "You found the link.", "Nobody told you not to click this one.", DONT_PRESS),
+    "t": ("tiktok", "bio", "You found the link.", "Gary only said not to screenshot. Well played.", DONT_PRESS),
+    "y": ("youtube", "bio", "You found the link.", "Gary only said not to screenshot. Well played.", DONT_PRESS),
+    "i": ("instagram", "bio", "You found the link.", "Gary only said not to screenshot. Well played.", DONT_PRESS),
 }
 # path: name of the PNG
 CODES = {"2": "gary1", "3": "gary2", "4": "gary3", "5": "gary4", "6": "gary5"}
@@ -66,6 +66,8 @@ for path, args in PAGES.items():
 home = page("site", "home", "Nothing to scan here.", "Yet you came all this way.", DONT_PRESS)
 for name in ("index.html", "404.html"):
     (site / name).write_text(home, encoding="utf-8")
+for f in (root / "assets").iterdir():
+    shutil.copy(f, site)
 (site / "CNAME").write_text(HOST.split("//")[1] + "\n")
 (site / ".nojekyll").write_text("")
 
