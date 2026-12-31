@@ -32,7 +32,7 @@
 <main>
   <h1>{{TITLE}}</h1>
   <p>{{LINE}}</p>
-  <button type="button" id="no" aria-live="polite">Don't press this</button>
+  <button type="button" id="no" aria-live="polite">{{BUTTON}}</button>
   <section class="app">
     <div class="android">
       <p><strong>Got a code in a screenshot?</strong></p>
@@ -47,7 +47,7 @@
   // iPads report themselves as Macs, but Macs have no touch screen
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
     document.documentElement.classList.add('ios');
-  const lines = ["Seriously?", "That's twice.", "It's a button. It does nothing.", "You'd scan anything, wouldn't you?", "Fine. Press it forever."];
+  const lines = {{LINES}};
   let n = 0;
   document.getElementById('no').addEventListener('click', e => { e.currentTarget.textContent = lines[Math.min(n++, lines.length - 1)]; });
 </script>
