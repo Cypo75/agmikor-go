@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nothing to scan here.</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+    background: #f9aa33; color: #14181b;
+    font: 500 1.125rem/1.45 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+  }
+  .tape { height: 28px; flex: none; background: repeating-linear-gradient(-45deg, #14181b 0 22px, #f9aa33 22px 44px); }
+  main { flex: 1; width: 100%; max-width: 34rem; margin: 0 auto; padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0 0 .75rem; font-size: clamp(2.75rem, 14vw, 4.5rem); line-height: .98; font-weight: 900; letter-spacing: -.03em; text-wrap: balance; }
+  p { margin: 0; }
+  button, .get { font: inherit; font-weight: 700; border-radius: 12px; min-height: 56px; padding: .85rem 1.25rem; cursor: pointer; }
+  button { margin: 1.75rem 0 0; align-self: flex-start; background: none; color: inherit; border: 3px solid #14181b; }
+  button:active { transform: translateY(2px); }
+  .app { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 3px solid #14181b; }
+  .app p + p { margin-top: .5rem; }
+  .get { display: flex; align-items: center; justify-content: center; margin-top: 1.25rem; background: #14181b; color: #fff; text-decoration: none; }
+  :focus-visible { outline: 4px solid #1976d2; outline-offset: 3px; }
+  .ios .android, .iphone { display: none; }
+  .ios .iphone { display: block; }
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<main>
+  <h1>Nothing to scan here.</h1>
+  <p>Yet you came all this way.</p>
+  <button type="button" id="no" aria-live="polite">Don't press this</button>
+  <section class="app">
+    <div class="android">
+      <p><strong>Got a code in a screenshot?</strong></p>
+      <p>Tap Share, pick QR Code &amp; Barcode Scanner, done. The app is free.</p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.agmikor.codescanner&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dhome">Open in Google Play</a>
+    </div>
+    <p class="iphone">Our QR scanner is an Android app, so on an iPhone there's nothing to install. You broke the rule for free.</p>
+  </section>
+</main>
+<div class="tape"></div>
+<script>
+  // iPads report themselves as Macs, but Macs have no touch screen
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))
+    document.documentElement.classList.add('ios');
+  const lines = ["Seriously?", "That's twice.", "It's a button. It does nothing.", "You'd scan anything, wouldn't you?", "Fine. Press it forever."];
+  let n = 0;
+  document.getElementById('no').addEventListener('click', e => { e.currentTarget.textContent = lines[Math.min(n++, lines.length - 1)]; });
+</script>
+</body>
+</html>
