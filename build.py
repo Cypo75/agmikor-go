@@ -7,6 +7,7 @@ and the links in the profiles (/t, /y, /i) tell WHICH PLATFORM.
 """
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 from urllib.parse import quote
@@ -53,10 +54,14 @@ for d in (site, codes):
     d.mkdir(exist_ok=True)  # the folder itself survives while a local server runs in it
 
 
+def sentences(line):
+    return " ".join(f'<span class="s">{x}</span>' for x in re.split(r"(?<=[.!?]) ", line))
+
+
 def page(source, campaign, title, line, button):
     ref = quote(f"utm_source={source}&utm_campaign={campaign}", safe="")
     url = f"https://play.google.com/store/apps/details?id={APP}&amp;referrer={ref}"
-    return template.replace("{{PLAY}}", url).replace("{{TITLE}}", title).replace("{{LINE}}", line) \
+    return template.replace("{{PLAY}}", url).replace("{{TITLE}}", title).replace("{{LINE}}", sentences(line)) \
         .replace("{{BUTTON}}", html.escape(button[0], quote=False)).replace("{{LINES}}", json.dumps(button[1:]))
 
 

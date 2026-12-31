@@ -17,14 +17,15 @@
   .wall { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem 1.25rem 0; overflow: hidden;
     background: radial-gradient(ellipse 34rem 30rem at 50% 30%, #fbfbfa, #e9e8e5 70%, #dddbd6); border-bottom: 3px solid #8f8c84; }
   .art { width: 100%; max-width: 26rem; margin: auto auto 0; border: 26px solid transparent; border-image: url(/frame.webp) 95 fill / 49px;
-    padding: 1.1rem 1rem 1.6rem; text-align: center; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .25)); }
+    padding: 1.1rem .4rem 1.6rem; text-align: center; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .25)); }
   h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 10.5vw, 3rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
   .art p { text-wrap: balance; }
-  .guard { width: 100%; max-width: 26rem; margin: -14px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; position: relative; }
-  .label { flex: 1; align-self: center; max-width: 9rem; padding: .6rem .7rem; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / .25); font-size: .875rem; line-height: 1.35; }
+  .s { display: inline-block; }  /* a sentence moves to the next line as a whole when it fits there */
+  .guard { width: 100%; max-width: 26rem; margin: -14px auto 0; display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; position: relative; }
+  .label { flex: 1; align-self: center; max-width: 9.5rem; padding: .6rem .5rem .6rem .6rem; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / .25); font-size: .875rem; line-height: 1.35; }
   .label strong { display: block; font-size: 1.0625rem; }
-  .guard img { flex: none; width: 60%; height: auto; display: block; filter: drop-shadow(4px 8px 12px rgb(0 0 0 / .22)); }
+  .guard img { flex: none; width: 56%; height: auto; display: block; filter: drop-shadow(4px 8px 12px rgb(0 0 0 / .22)); }
   .floor { background: linear-gradient(#a9a69e, #c3c0b8); padding: 0 1.25rem 1.75rem; }
   .floor > * { width: 100%; max-width: 26rem; margin-inline: auto; }
   button, .get { font: inherit; font-weight: 700; border-radius: 10px; min-height: 56px; padding: .85rem 1.25rem; cursor: pointer; }
@@ -42,10 +43,10 @@
 <main class="wall">
   <div class="art">
     <h1>Nothing to scan here.</h1>
-    <p>Yet you came all this way.</p>
+    <p><span class="s">Yet you came all this way.</span></p>
   </div>
   <div class="guard">
-    <p class="label"><strong>Gary</strong>Museum guard. It isn't going well.</p>
+    <p class="label"><strong>Gary</strong><span class="s">Museum&nbsp;guard.</span> <span class="s">It isn't going&nbsp;well.</span></p>
     <img src="/gary.webp" width="500" height="578" alt="Gary, a museum guard with a grey moustache, staring at you without any expression">
   </div>
 </main>
@@ -54,7 +55,7 @@
   <section class="app">
     <div class="android">
       <p><strong>Got a code in a screenshot?</strong></p>
-      <p>Tap Share, pick QR Code &amp; Barcode Scanner, done. The app is free. Gary doesn't need to know.</p>
+      <p><span class="s">Tap Share, pick QR Code &amp; Barcode&nbsp;Scanner.</span> <span class="s">It's free. Gary doesn't need to&nbsp;know.</span></p>
       <a class="get" href="https://play.google.com/store/apps/details?id=com.agmikor.codescanner&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dhome">Open in Google Play</a>
     </div>
     <p class="iphone">Our QR scanner is an Android app, so on an iPhone there's nothing to install. You broke Gary's rule for free.</p>
